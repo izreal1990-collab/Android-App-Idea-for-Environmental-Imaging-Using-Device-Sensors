@@ -63,7 +63,7 @@
                             android:layout_height="24dp"
                             android:layout_gravity="center_vertical"
                             android:src="@drawable/ic_health_excellent"
-                            android:tint="@color/success" />
+                            app:tint="@color/success" />
 
                         <TextView
                             android:id="@+id/systemHealthStatus"
@@ -343,7 +343,7 @@
                                 android:layout_height="20dp"
                                 android:layout_gravity="center_vertical"
                                 android:src="@drawable/ic_camera"
-                                android:tint="@color/success" />
+                                app:tint="@color/success" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -376,7 +376,7 @@
                                 android:layout_height="20dp"
                                 android:layout_gravity="center_vertical"
                                 android:src="@drawable/ic_radio_waves"
-                                android:tint="@color/success" />
+                                app:tint="@color/success" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -409,7 +409,7 @@
                                 android:layout_height="20dp"
                                 android:layout_gravity="center_vertical"
                                 android:src="@drawable/ic_wifi"
-                                android:tint="@color/warning" />
+                                app:tint="@color/warning" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -442,7 +442,7 @@
                                 android:layout_height="20dp"
                                 android:layout_gravity="center_vertical"
                                 android:src="@drawable/ic_bluetooth"
-                                android:tint="@color/success" />
+                                app:tint="@color/success" />
 
                             <TextView
                                 android:layout_width="0dp"
@@ -474,7 +474,7 @@
                                 android:layout_height="20dp"
                                 android:layout_gravity="center_vertical"
                                 android:src="@drawable/ic_gyroscope"
-                                android:tint="@color/success" />
+                                app:tint="@color/success" />
 
                             <TextView
                                 android:layout_width="0dp"

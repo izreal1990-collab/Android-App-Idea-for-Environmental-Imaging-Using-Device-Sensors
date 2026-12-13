@@ -13,9 +13,12 @@
 
 package com.environmentalimaging.app.sensors
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.media.*
 import android.util.Log
+import androidx.core.content.ContextCompat
 import com.environmentalimaging.app.data.RangingMeasurement
 import com.environmentalimaging.app.data.RangingType
 import kotlinx.coroutines.*
@@ -79,6 +82,14 @@ class AcousticRangingSensor(private val context: Context) {
      * Initialize audio components
      */
     private fun initializeAudio(): Boolean {
+        if (ContextCompat.checkSelfPermission(
+                context, Manifest.permission.RECORD_AUDIO
+            ) != PackageManager.PERMISSION_GRANTED
+        ) {
+            Log.w(TAG, "RECORD_AUDIO not granted; acoustic ranging unavailable")
+            return false
+        }
+
         try {
             // Calculate buffer sizes
             val playBufferSize = AudioTrack.getMinBufferSize(

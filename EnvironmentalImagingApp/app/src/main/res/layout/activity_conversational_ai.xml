@@ -57,7 +57,7 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         android:src="@drawable/ic_circle"
-                        android:tint="@color/success"
+                        app:tint="@color/success"
                         android:layout_marginEnd="8dp" />
 
                     <TextView
@@ -93,7 +93,7 @@
                         android:layout_width="16dp"
                         android:layout_height="16dp"
                         android:src="@drawable/ic_info"
-                        android:tint="@color/primary"
+                        app:tint="@color/primary"
                         android:layout_marginEnd="8dp" />
 
                     <TextView

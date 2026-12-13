@@ -91,7 +91,7 @@
             android:layout_margin="4dp"
             android:src="@drawable/ic_wifi"
             android:contentDescription="WiFi RTT Status"
-            android:tint="@color/status_inactive" />
+            app:tint="@color/status_inactive" />
 
         <ImageView
             android:id="@+id/bluetoothStatusIcon"
@@ -100,7 +100,7 @@
             android:layout_margin="4dp"
             android:src="@drawable/ic_bluetooth"
             android:contentDescription="Bluetooth Status"
-            android:tint="@color/status_inactive" />
+            app:tint="@color/status_inactive" />
 
         <ImageView
             android:id="@+id/acousticStatusIcon"
@@ -109,7 +109,7 @@
             android:layout_margin="4dp"
             android:src="@drawable/ic_volume_up"
             android:contentDescription="Acoustic Status"
-            android:tint="@color/status_inactive" />
+            app:tint="@color/status_inactive" />
 
         <ImageView
             android:id="@+id/imuStatusIcon"
@@ -118,7 +118,7 @@
             android:layout_margin="4dp"
             android:src="@drawable/ic_compass"
             android:contentDescription="IMU Status"
-            android:tint="@color/status_inactive" />
+            app:tint="@color/status_inactive" />
 
     </LinearLayout>
 

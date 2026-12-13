@@ -13,7 +13,9 @@
 
 package com.environmentalimaging.app.sensors
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.net.wifi.rtt.RangingRequest
 import android.net.wifi.rtt.RangingResult
 import android.net.wifi.rtt.RangingResultCallback
@@ -23,6 +25,7 @@ import android.net.wifi.WifiManager
 import android.os.Build
 import android.util.Log
 import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import com.environmentalimaging.app.data.RangingMeasurement
 import com.environmentalimaging.app.data.RangingType
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -76,7 +79,16 @@ class WiFiRttSensor(private val context: Context) {
                 continuation.resume(emptyList())
                 return@suspendCancellableCoroutine
             }
-            
+
+            if (ContextCompat.checkSelfPermission(
+                    context, Manifest.permission.ACCESS_FINE_LOCATION
+                ) != PackageManager.PERMISSION_GRANTED
+            ) {
+                Log.w(TAG, "ACCESS_FINE_LOCATION not granted; cannot scan for RTT APs")
+                continuation.resume(emptyList())
+                return@suspendCancellableCoroutine
+            }
+
             val scanResults = wifiManager.scanResults
             val rttCapableAPs = scanResults.filter { scanResult ->
                 // Check if AP supports RTT (802.11mc)
@@ -99,6 +111,15 @@ class WiFiRttSensor(private val context: Context) {
         suspendCancellableCoroutine { continuation ->
             try {
                 if (!isAvailable() || accessPoints.isEmpty()) {
+                    continuation.resume(emptyList())
+                    return@suspendCancellableCoroutine
+                }
+
+                if (ContextCompat.checkSelfPermission(
+                        context, Manifest.permission.ACCESS_FINE_LOCATION
+                    ) != PackageManager.PERMISSION_GRANTED
+                ) {
+                    Log.w(TAG, "ACCESS_FINE_LOCATION not granted; cannot range")
                     continuation.resume(emptyList())
                     return@suspendCancellableCoroutine
                 }

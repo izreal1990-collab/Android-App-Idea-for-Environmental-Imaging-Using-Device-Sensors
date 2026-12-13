@@ -23,7 +23,7 @@
             android:layout_gravity="top"
             android:layout_marginEnd="12dp"
             android:src="@drawable/ic_priority_medium"
-            android:tint="@color/warning" />
+            app:tint="@color/warning" />
 
         <LinearLayout
             android:layout_width="0dp"

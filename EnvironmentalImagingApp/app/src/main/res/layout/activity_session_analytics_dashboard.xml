@@ -65,7 +65,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_3d_rotation"
-                            android:tint="@color/primary"
+                            app:tint="@color/primary"
                             android:layout_marginBottom="8dp" />
 
                         <TextView
@@ -107,7 +107,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_circle"
-                            android:tint="@color/accent"
+                            app:tint="@color/accent"
                             android:layout_marginBottom="8dp" />
 
                         <TextView
@@ -157,7 +157,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_speed"
-                            android:tint="@color/secondary"
+                            app:tint="@color/secondary"
                             android:layout_marginBottom="8dp" />
 
                         <TextView
@@ -199,7 +199,7 @@
                             android:layout_width="24dp"
                             android:layout_height="24dp"
                             android:src="@drawable/ic_precision"
-                            android:tint="@color/accent"
+                            app:tint="@color/accent"
                             android:layout_marginBottom="8dp" />
 
                         <TextView
