@@ -9,7 +9,6 @@
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
-    id 'kotlin-kapt'
 }
 
 android {
@@ -84,24 +83,13 @@ dependencies {
     implementation 'androidx.activity:activity-ktx:1.8.2'
     
     // AI/ML Dependencies
+    // Only the base TFLite runtime is used (Interpreter in AIAnalysisEngine / MLEnhancedSLAM).
+    // tensorflow-lite-gpu, -support and -select-tf-ops are unused; select-tf-ops alone added ~400MB.
     implementation 'org.tensorflow:tensorflow-lite:2.14.0'
-    implementation 'org.tensorflow:tensorflow-lite-gpu:2.14.0'
-    implementation 'org.tensorflow:tensorflow-lite-support:0.4.4'
-    implementation 'org.tensorflow:tensorflow-lite-select-tf-ops:2.14.0'
-    
-    // Google ML Kit for on-device AI
-    implementation 'com.google.mlkit:language-id:17.0.4'
-    implementation 'com.google.mlkit:translate:17.0.1'
-    implementation 'com.google.mlkit:smart-reply:17.0.2'
-    
+
     // OkHttp for AI API calls
     implementation 'com.squareup.okhttp3:okhttp:4.12.0'
     implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
-    
-    // Room database for AI training data storage
-    implementation 'androidx.room:room-runtime:2.6.1'
-    implementation 'androidx.room:room-ktx:2.6.1'
-    // kapt 'androidx.room:room-compiler:2.6.1'  // Disabled to fix build issue
     
     testImplementation 'junit:junit:4.13.2'
     androidTestImplementation 'androidx.test.ext:junit:1.1.5'

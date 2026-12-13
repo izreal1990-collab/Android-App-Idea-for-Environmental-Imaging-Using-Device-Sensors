@@ -3,7 +3,6 @@
 .idea/
 *.iml
 local.properties
-gradle-wrapper.jar
 
 # Build directories
 EnvironmentalImagingApp/build/

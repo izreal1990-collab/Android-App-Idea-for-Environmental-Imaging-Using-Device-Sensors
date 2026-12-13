@@ -82,6 +82,8 @@ cd EnvironmentalImagingApp
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+**Toolchain requirement:** JDK 21 (17 also works) plus Android SDK platform 34. Gradle 8.13 cannot run on JDK 25+, so if `JAVA_HOME` points at a newer JDK, point it at JDK 21 for the build (`set JAVA_HOME=...` on Windows) or, in Android Studio, set *Settings → Build, Execution, Deployment → Build Tools → Gradle → Gradle JDK* to 21.
+
 ### USB Device Setup (Ubuntu)
 
 ```bash
